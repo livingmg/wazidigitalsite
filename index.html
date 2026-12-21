@@ -9,7 +9,7 @@
 
 ───────────────────────────────────────────────────────────────────────────────
   Owner contact for the form: waziidigital@gmail.com
-  Last updated: 2026-11-14
+  Last updated: 2026-12-21
 ═══════════════════════════════════════════════════════════════════════════════
 -->
 <html lang="en">
@@ -263,6 +263,49 @@ form{
 .work-card .work-cap strong{font-size:.95rem;color:var(--text)}
 .work-card .work-cap span{font-size:.8rem;color:var(--accent);font-weight:700;white-space:nowrap}
 
+/* ═════════════ 9b3. OUR WORK — MZIGO STORY (Wazi walk-through) ═════════════ */
+.work{background:var(--navy-900)}
+.story{margin-top:30px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:22px 18px 18px;overflow:hidden}
+.story-track{position:relative;height:78px;margin:0 6px 14px}
+.story-line{position:absolute;left:0;right:0;bottom:6px;height:4px;border-radius:4px;background:var(--line)}
+.story-fill{display:block;height:100%;width:0;border-radius:4px;background:var(--accent);transition:width .6s ease}
+.story-wazi{position:absolute;bottom:8px;left:0;height:68px;width:auto;
+  transform:translateX(-50%);transition:left .6s ease;
+  filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.story-wazi.walk{animation:waziWalk .3s ease-in-out 2}
+@keyframes waziWalk{0%,100%{transform:translateX(-50%) rotate(0)}50%{transform:translateX(-50%) translateY(-6px) rotate(-6deg)}}
+.story-viewport{overflow:hidden;touch-action:pan-y}
+.story-slides{display:flex;transition:transform .5s ease}
+.story-slide{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:2px 4px}
+.story-step{display:inline-block;font-size:.74rem;font-weight:800;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--accent);background:var(--accent-soft);
+  border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.story-text h3{font-size:1.3rem;margin-bottom:10px}
+.story-text p{color:var(--muted);font-size:.98rem}
+.story-cta{margin-top:18px;font-size:.95rem;padding:12px 22px}
+.story-shot,.story-img{width:100%;aspect-ratio:16/10;border-radius:12px;
+  border:1px solid var(--line);background:var(--navy-700);object-fit:cover}
+.story-shot--ph{display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:16px;color:var(--muted);font-size:.85rem;font-weight:600;border-style:dashed}
+.story-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.story-arrow{font:inherit;font-weight:800;font-size:.92rem;cursor:pointer;border-radius:999px;
+  padding:10px 16px;background:transparent;color:var(--text);border:1px solid var(--line)}
+.story-arrow:hover{border-color:var(--accent);color:var(--accent)}
+.story-arrow:disabled{opacity:.35;cursor:default}
+.story-arrow--next{background:var(--accent);color:#06222B;border-color:var(--accent)}
+.story-arrow--next:hover{background:#67E8F9;color:#06222B}
+.story-dots{display:flex;gap:8px}
+.story-dots button{width:9px;height:9px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--line);padding:0}
+.story-dots button[aria-selected="true"]{background:var(--accent);width:22px;border-radius:6px}
+@media (min-width:768px){
+  .story{padding:30px 30px 24px}
+  .story-slide{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:32px}
+  .story-text h3{font-size:1.6rem}
+}
+@media (prefers-reduced-motion:reduce){.story-wazi.walk{animation:none}}
+
 /* ═══════════════ 9c. PRICING SUB-OFFER (AI Product Studio) ═══════════════ */
 .sub-offer{margin-top:6px;border-top:1px dashed var(--line);padding-top:14px}
 .sub-offer h4{font-size:.95rem;color:var(--accent);margin-bottom:10px}
@@ -381,6 +424,7 @@ footer a:hover{color:var(--accent)}
     <div class="nav-links" id="navLinks">
       <a href="#who">Who It's For</a>
       <a href="#benefits">Benefits</a>
+      <a href="#work">Our Work</a>
       <a href="#pricing">Pricing</a>
       <a href="#contact">Contact</a>
       <a class="nav-cta" href="#contact">Get a Quote</a>
@@ -511,6 +555,92 @@ footer a:hover{color:var(--accent)}
   </div>
 </section>
 
+<!-- ═══════════════ 4b. OUR WORK — MZIGO STORY (Wazi walks you through) ═══════════════
+     A simple slide story. Wazi walks along the track as the visitor moves through the slides.
+     To add a screenshot: replace the <div class="story-shot ...">…</div> in a slide with
+     <img class="story-img" src="(image)" alt="(what it shows)">. -->
+<section class="work" id="work">
+  <div class="wrap">
+    <span class="eyebrow">Our work</span>
+    <h2 class="section-title">From idea to real users: the Mzigo story</h2>
+    <p class="section-intro">Wazi walks you through a web app we built, step by step. No tech talk.</p>
+
+    <div class="story" id="story" aria-roledescription="slideshow" aria-label="Mzigo project story">
+      <div class="story-track" aria-hidden="true">
+        <div class="story-line"><span class="story-fill" id="storyFill"></span></div>
+        <img class="story-wazi" id="storyWazi" alt="">
+      </div>
+
+      <div class="story-viewport">
+        <div class="story-slides" id="storySlides">
+
+          <article class="story-slide" aria-roledescription="slide" aria-label="1 of 6">
+            <div class="story-text">
+              <span class="story-step">Meet the client</span>
+              <h3>Mzigo moves things for people</h3>
+              <p>Mzigo connects people who need something delivered with transport providers nearby: food, clothes, shoes, parcels, goods, furniture, even a full house move.</p>
+            </div>
+            <div class="story-shot story-shot--ph"><span>Screenshot: Mzigo home page</span></div>
+          </article>
+
+          <article class="story-slide" aria-roledescription="slide" aria-label="2 of 6">
+            <div class="story-text">
+              <span class="story-step">The challenge</span>
+              <h3>A great idea, but nothing to show yet</h3>
+              <p>Mzigo needed something real that investors could click through and understand in minutes, not just slides.</p>
+            </div>
+            <div class="story-shot story-shot--ph"><span>Screenshot: delivery categories</span></div>
+          </article>
+
+          <article class="story-slide" aria-roledescription="slide" aria-label="3 of 6">
+            <div class="story-text">
+              <span class="story-step">Step 1 · Build it</span>
+              <h3>We built a working web app</h3>
+              <p>Customers sign up and request a delivery. Providers sign up and take the job. Everyone can track an order from start to finish. It works on a phone or a computer.</p>
+            </div>
+            <div class="story-shot story-shot--ph"><span>Screenshot: placing an order</span></div>
+          </article>
+
+          <article class="story-slide" aria-roledescription="slide" aria-label="4 of 6">
+            <div class="story-text">
+              <span class="story-step">Step 2 · Build trust</span>
+              <h3>Checked providers only</h3>
+              <p>We added a screen for checking transport providers before they can take orders, so customers know who is carrying their goods.</p>
+            </div>
+            <div class="story-shot story-shot--ph"><span>Screenshot: provider verification</span></div>
+          </article>
+
+          <article class="story-slide" aria-roledescription="slide" aria-label="5 of 6">
+            <div class="story-text">
+              <span class="story-step">Step 3 · Go live</span>
+              <h3>Real people, real deliveries</h3>
+              <p>We took the app live for a pilot. Real customers and providers are now using it, so Mzigo learns what works before going big.</p>
+            </div>
+            <div class="story-shot story-shot--ph"><span>Screenshot: order status</span></div>
+          </article>
+
+          <article class="story-slide" aria-roledescription="slide" aria-label="6 of 6">
+            <div class="story-text">
+              <span class="story-step">Your turn</span>
+              <h3>Have an idea for an app?</h3>
+              <p>We build web apps and marketplaces from first sketch to live users, and then help you market them. Every project is priced to fit what you need.</p>
+              <a class="btn btn-primary story-cta" href="#contact" target="_self">Talk to us about your app</a>
+            </div>
+            <div class="story-shot story-shot--ph"><span>Screenshot: provider dashboard</span></div>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="story-nav">
+        <button class="story-arrow" id="storyPrev" type="button" aria-label="Previous slide">&larr;</button>
+        <div class="story-dots" id="storyDots" role="tablist" aria-label="Choose a slide"></div>
+        <button class="story-arrow story-arrow--next" id="storyNext" type="button" aria-label="Next slide">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════════════════════ 5. PRICING ═══════════════════════════ -->
 <section class="pricing" id="pricing">
   <div class="wrap">
@@ -574,6 +704,7 @@ footer a:hover{color:var(--accent)}
         <p class="price">Custom <small>quote</small></p>
         <ul>
           <li>Modern, SEO-optimised websites</li>
+          <li>Web apps and marketplaces (see <a href="#work" target="_self">our Mzigo story</a>)</li>
           <li>IT infrastructure and network support</li>
           <li>Make.com AI workflow automation</li>
         </ul>
@@ -702,7 +833,7 @@ footer a:hover{color:var(--accent)}
 
   /* ── Active nav link on scroll ────────────────────────────────────── */
   var links = navLinks.querySelectorAll("a[href^='#']");
-  var sections = ["who", "benefits", "pricing", "contact"]
+  var sections = ["who", "benefits", "work", "pricing", "contact"]
     .map(function (id) { return document.getElementById(id); });
   var spy = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
@@ -777,7 +908,8 @@ footer a:hover{color:var(--accent)}
     hero:     { text: "Karibu! I'm Wazi — your guide on this page. Scroll down and I'll point out what matters. Tap me any time for a shortcut.", next: "who" },
     who:      { text: "Sound familiar? This page was written for business owners exactly like you.", next: "benefits" },
     benefits: { text: "Three ways we change your numbers. No jargon — that's a promise.", next: "photo" },
-    photo:    { text: "Real work, real businesses — a client reel plus our “How We Work” stories. Tap the images to see them on Instagram.", next: "pricing" },
+    photo:    { text: "Real work, real businesses — a client reel plus our “How We Work” stories. Tap the images to see them on Instagram.", next: "work" },
+    work:     { text: "Come walk with me through Mzigo, a delivery app we built and took live with real users. Tap Next to follow along!", next: "pricing" },
     pricing:  { text: "Clear KES prices, no surprises. 'Stay Visible' is our most popular — steady posting and a real report each month.", next: "contact" },
     contact:  { text: "Last stop! Tell us what's not working. WhatsApp is fastest — or use the form.", next: null }
   };
@@ -834,7 +966,7 @@ footer a:hover{color:var(--accent)}
       }
     });
   }, { rootMargin: "-45% 0px -45% 0px" });
-  ["hero", "who", "benefits", "photo", "pricing", "contact"].forEach(function (id) {
+  ["hero", "who", "benefits", "photo", "work", "pricing", "contact"].forEach(function (id) {
     var el = document.getElementById(id);
     if (el) waziSpy.observe(el);
   });
@@ -863,6 +995,64 @@ footer a:hover{color:var(--accent)}
       openBubble();
       document.getElementById("who").scrollIntoView({ behavior: "smooth" });
     });
+  }
+
+  /* ── Our Work: Mzigo story slides, Wazi walks along the track ─────── */
+  var story = document.getElementById("story");
+  if (story) {
+    var slidesEl = document.getElementById("storySlides");
+    var slides = slidesEl.children;
+    var dotsEl = document.getElementById("storyDots");
+    var prevBtn = document.getElementById("storyPrev");
+    var nextBtn = document.getElementById("storyNext");
+    var fill = document.getElementById("storyFill");
+    var walker = document.getElementById("storyWazi");
+    var heroImg = document.getElementById("heroMascot");
+    if (heroImg) walker.src = heroImg.src;
+    var current = 0;
+
+    for (var i = 0; i < slides.length; i++) {
+      (function (n) {
+        var d = document.createElement("button");
+        d.type = "button";
+        d.setAttribute("role", "tab");
+        d.setAttribute("aria-label", "Slide " + (n + 1));
+        d.addEventListener("click", function () { go(n); });
+        dotsEl.appendChild(d);
+      })(i);
+    }
+
+    function go(n) {
+      current = Math.max(0, Math.min(slides.length - 1, n));
+      slidesEl.style.transform = "translateX(" + (-100 * current) + "%)";
+      var pct = slides.length > 1 ? (current / (slides.length - 1)) * 100 : 0;
+      fill.style.width = pct + "%";
+      walker.style.left = "calc(" + pct + "% + " + (34 - pct * 0.68) + "px)";
+      walker.classList.remove("walk"); void walker.offsetWidth; walker.classList.add("walk");
+      for (var k = 0; k < slides.length; k++) {
+        slides[k].setAttribute("aria-hidden", k === current ? "false" : "true");
+        dotsEl.children[k].setAttribute("aria-selected", k === current ? "true" : "false");
+      }
+      prevBtn.disabled = current === 0;
+      nextBtn.innerHTML = current === slides.length - 1 ? "Start again &#8635;" : "Next &rarr;";
+    }
+    prevBtn.addEventListener("click", function () { go(current - 1); });
+    nextBtn.addEventListener("click", function () {
+      go(current === slides.length - 1 ? 0 : current + 1);
+    });
+    story.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") go(current + 1);
+      if (e.key === "ArrowLeft") go(current - 1);
+    });
+    var startX = null;
+    slidesEl.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    slidesEl.addEventListener("touchend", function (e) {
+      if (startX === null) return;
+      var dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+    go(0);
   }
 
   /* ── Theme toggle (indigo alternate background) ─────────────────── */
