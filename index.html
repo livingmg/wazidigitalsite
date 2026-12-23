@@ -425,6 +425,12 @@ footer a:hover{color:var(--accent)}
   border-radius:999px;padding:6px 14px}
 .festive .fest-greet::before{content:"";width:8px;height:8px;border-radius:50%;background:#C2353B}
 .newyear .fest-greet::before{background:var(--sun)}
+button.fest-greet{font:inherit;font-size:.84rem;white-space:nowrap;cursor:pointer;transition:border-color .2s,transform .2s}
+button.fest-greet:hover{border-color:var(--accent);transform:translateY(-1px)}
+.fest-tap{font-size:.74rem;font-weight:800;color:var(--accent);border-left:1px solid var(--line-strong);padding-left:8px}
+.fest-still .fest-tap{display:none}
+.fest-still button.fest-greet{cursor:default}
+@media (max-width:420px){ button.fest-greet{font-size:.76rem;padding:6px 12px;gap:6px} .fest-tap{font-size:.7rem;padding-left:6px} }
 @media (min-width:768px){ .festive .hero .fest-greet{margin-left:0} }
 
 /* Respect users who prefer reduced motion */
@@ -475,7 +481,7 @@ footer a:hover{color:var(--accent)}
 <section class="hero" id="hero">
   <div class="wrap hero-inner">
     <div class="hero-copy reveal">
-      <span class="fest-greet" id="festGreet">Merry Christmas from Wazi Digital</span>
+      <button class="fest-greet" id="festGreet" type="button" aria-label="Merry Christmas from Wazi Digital. Tap for fireworks"><span id="festGreetText">Merry Christmas from Wazi Digital</span><span class="fest-tap">Celebrate</span></button>
       <span class="eyebrow">Wazi Digital · Nairobi, Kenya</span>
       <h1>Get found. Get enquiries. <span class="hl">Get customers.</span></h1>
       <p class="lead">
@@ -1048,6 +1054,7 @@ footer a:hover{color:var(--accent)}
   /* Tapping the still Wazi (no-3D devices) starts the tour. */
   var heroMascot = document.getElementById("heroMascot");
   heroMascot.addEventListener("click", function () {
+    if (window.WAZI_FEST_BURST) window.WAZI_FEST_BURST(3);
     window.waziSay(TIPS.hero.text, "who");
   });
 
@@ -1126,7 +1133,10 @@ footer a:hover{color:var(--accent)}
 
   var year = now.getFullYear() + (m === 11 ? 1 : 0);
   var greet = document.getElementById("festGreet");
-  if (mode === "newyear") greet.textContent = "Happy New Year " + year + " from Wazi Digital";
+  if (mode === "newyear") {
+    document.getElementById("festGreetText").textContent = "Happy New Year " + year + " from Wazi Digital";
+    greet.setAttribute("aria-label", "Happy New Year " + year + " from Wazi Digital. Tap for fireworks");
+  }
 
   /* Christmas: swap Wazi for the version wearing his Santa hat (before the 3D scene reads it) */
   if (mode === "xmas") {
@@ -1139,8 +1149,9 @@ footer a:hover{color:var(--accent)}
     ? "Merry Christmas! I'm Wazi. December is when customers search and buy the most. Tap the icons around me to see how we get you seen."
     : "Happy New Year! I'm Wazi. Tap the icons around me to see where to start this year.";
 
-  /* Light snowfall (Christmas) or a few gold flecks (New Year) */
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  /* Light snowfall (Christmas) or a few gold flecks (New Year), plus fireworks on request */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { root.classList.add("fest-still"); return; }
   var cv = document.createElement("canvas"); cv.id = "festCanvas"; cv.setAttribute("aria-hidden", "true");
   document.body.appendChild(cv);
   var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -1152,6 +1163,34 @@ footer a:hover{color:var(--accent)}
              vy: 0.25 + Math.random() * 0.45, sway: Math.random() * 6.28 };
   }
   for (var i = 0; i < N; i++) flakes.push(flake(true));
+
+  /* ── Fireworks: rockets rise, then burst into sparks that fall and fade ── */
+  var PALETTES = [["#E9B730", "#FFE08A"], ["#E5484D", "#FFB3B0"], ["#3E7BFA", "#A9C4FF"], ["#30A46C", "#9BE3BE"], ["#FFFFFF", "#E9B730"]];
+  var rockets = [], sparks = [];
+  function launch(x, delay) {
+    setTimeout(function () {
+      var tx = x != null ? x : W * (0.2 + Math.random() * 0.6);
+      rockets.push({ x: tx + (Math.random() - 0.5) * 40, y: H + 10, ty: H * (0.14 + Math.random() * 0.26),
+                     vy: -(H * 0.018 + 6), pal: PALETTES[Math.floor(Math.random() * PALETTES.length)], trail: [] });
+      start();
+    }, delay || 0);
+  }
+  function explode(r) {
+    var n = W < 600 ? 44 : 70;
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * 6.283, sp = 1.2 + Math.random() * (W < 600 ? 3.2 : 4.2);
+      sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1,
+                    decay: 0.010 + Math.random() * 0.012, c: (function (c) { return (c === "#FFFFFF" && root.getAttribute("data-theme") !== "dark") ? "#2C5FD4" : c; })(Math.random() < 0.7 ? r.pal[0] : r.pal[1]),
+                    twinkle: Math.random() < 0.25 });
+    }
+  }
+  /* Public: a short show of 3 rockets (or n) */
+  window.WAZI_FEST_BURST = function (n) {
+    if (sparks.length > 500) return;
+    n = n || 3;
+    for (var k = 0; k < n; k++) launch(null, k * 280);
+  };
+
   var running = false;
   function frame() {
     if (document.hidden) { running = false; return; }
@@ -1164,11 +1203,46 @@ footer a:hover{color:var(--accent)}
       if (f.y > H + 6) flakes[i] = flake(false);
       ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
     }
+    /* rockets */
+    for (var r = rockets.length - 1; r >= 0; r--) {
+      var rk = rockets[r];
+      rk.trail.push([rk.x, rk.y]); if (rk.trail.length > 8) rk.trail.shift();
+      rk.y += rk.vy; rk.vy *= 0.985; rk.x += Math.sin(rk.y * 0.05) * 0.4;
+      for (var t = 0; t < rk.trail.length; t++) {
+        ctx.globalAlpha = (t + 1) / rk.trail.length * 0.7;
+        ctx.fillStyle = rk.pal[1];
+        ctx.fillRect(rk.trail[t][0] - 1, rk.trail[t][1] - 1, 2, 2);
+      }
+      ctx.globalAlpha = 1;
+      if (rk.y <= rk.ty || rk.vy > -1.5) { explode(rk); rockets.splice(r, 1); }
+    }
+    /* sparks */
+    for (var j = sparks.length - 1; j >= 0; j--) {
+      var s = sparks[j];
+      s.x += s.vx; s.y += s.vy; s.vx *= 0.975; s.vy = s.vy * 0.975 + 0.04; s.life -= s.decay;
+      if (s.life <= 0) { sparks.splice(j, 1); continue; }
+      var a = s.twinkle ? s.life * (0.4 + Math.random() * 0.6) : s.life;
+      ctx.globalAlpha = a * (dark ? 0.25 : 0.35); ctx.fillStyle = s.c;
+      ctx.beginPath(); ctx.arc(s.x, s.y, 4.5, 0, 6.283); ctx.fill();
+      ctx.globalAlpha = a;
+      ctx.beginPath(); ctx.arc(s.x, s.y, dark ? 1.6 : 2.1, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
     requestAnimationFrame(frame);
   }
   function start() { if (!running) { running = true; requestAnimationFrame(frame); } }
   document.addEventListener("visibilitychange", function () { if (!document.hidden) start(); });
   start();
+
+  /* The greeting line is a button: tap it to celebrate */
+  greet.addEventListener("click", function () { window.WAZI_FEST_BURST(3); });
+
+  /* New Year: a short show once, on a visitor's first visit */
+  if (mode === "newyear") {
+    var seen = false;
+    try { seen = sessionStorage.getItem("festFw") === "1"; sessionStorage.setItem("festFw", "1"); } catch (e) {}
+    if (!seen) setTimeout(function () { window.WAZI_FEST_BURST(4); }, 1200);
+  }
 })();
 </script>
 
@@ -1399,6 +1473,7 @@ async function start() {
     }
     if (ray.intersectObject(wazi).length) {
       waziHop = 1;
+      if (window.WAZI_FEST_BURST) window.WAZI_FEST_BURST(3);
       window.waziSay && window.waziSay("Habari! That tickles. Tap the icons around me to see what we do, or scroll down for the tour.", "who");
     }
   }
